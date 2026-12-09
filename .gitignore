@@ -1,0 +1,45 @@
+# Dependencies and build output
+node_modules/
+dist/
+build/
+coverage/
+reports/
+.tmp/
+*.tsbuildinfo
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+playwright-report/
+test-results/
+.DS_Store
+
+# Secrets
+.env
+.env.*
+
+# Real recordings must never be committed (AGENTS.md, "Sensitive material").
+# Audio is refused everywhere except the example hand-over folder, whose audio is made by a script.
+*.m4a
+*.mp3
+*.wav
+*.aac
+*.amr
+*.3gp
+*.caf
+*.flac
+*.ogg
+*.opus
+*.wma
+*.mp4
+*.mov
+!format/example/**
+
+# Echos's own data, in case it is ever pointed inside the repository
+Alexandrine Echos/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
