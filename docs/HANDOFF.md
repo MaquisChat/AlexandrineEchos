@@ -20,7 +20,7 @@ Do not reopen these. They are the owner's own decisions.
 |---|---|
 | What it is | A web app with a small service, run on a computer, for recordings that already exist |
 | Approach | Echos stands alone and writes a folder; the owner imports it in the workbench themselves |
-| Languages | Kazakh, Russian and English |
+| Languages | Kazakh, Russian and English. Speakers switch between Kazakh and Russian inside one recording |
 | Computers | An M3 MacBook first; Intel Macs after it |
 | Transcription | On the computer only, for now. It must stay possible to push it out to an outside service later |
 | Label | `Title-Place-Date`; the title is written for the owner or typed by them |
@@ -57,7 +57,7 @@ Each of these was checked while the design was written. Where it says "read", so
 
 1. **Ordinary Whisper cannot do Kazakh.** Its best models get between a fifth and a third of the words wrong on read speech, and most of them wrong on unscripted speech. Do not simplify the design to one model for all three languages. Kazakh goes to a Kazakh-tuned model (design, 7.3), chosen by the language trial in stage 1.
 2. **Never let the engine guess the language freely.** Left alone it guesses from the first thirty seconds and from about a hundred languages. The owner ticks the pile's languages and Echos chooses among those only.
-3. **Mixed Kazakh and Russian speech is the least certain part.** No published figures exist for it. The design sends each stretch of speech to the model for its language, and says to try that on public samples first. If the trial shows it does not help, say so and fall back as the design describes. Do not present it as working until it has been tried.
+3. **Mixed Kazakh and Russian speech is the least certain part, and the owner's recordings have it.** No published figures exist for it. The design sends each stretch of speech to the model for its language, and says to try that on public samples first. If the trial shows it does not help, say so and fall back as the design describes. Do not present it as working until it has been tried.
 4. **The pinned versions exist for a reason.** onnxruntime stays at 1.23.2 (the last with an Intel Mac build), PyAV at 18.1.0 (faster-whisper 1.2.1 breaks with 19), and Python at 3.12 or 3.13. Before raising any of them, look at the published builds for `macosx` and `x86_64`. The workbench keeps the same Intel pin in `services/media-worker/packaging/constraints-macos-x86_64.txt`.
 5. **Nothing on the owner's computer may need PyTorch.** It has no Intel Mac build. This rules out several otherwise attractive speech models, and it means the Kazakh model is converted for the engine somewhere else, never on the owner's Mac (design, section 12).
 6. **Speed is unknown.** No measurement for a plain M3 MacBook was found, and faster-whisper uses the processor only by default. Measure on the owner's machine and report it. Do not promise a time.
@@ -83,12 +83,11 @@ Write the steps for each of these into `docs/owner-checklist.md`. A stage is not
 
 None of these stops stage 0. They are the design's section 14, with its numbers.
 
-1. Do people switch between Kazakh and Russian inside one recording? Assumed yes. *Wanted before stage 1 is planned.*
-2. The language of written titles. English is assumed. *Wanted before stage 3.*
-3. Which macOS the Intel Macs run. Transcribing on them needs macOS 13 or later. *Wanted before the Intel check at the end of stage 2.*
-4. The newer proposals in the last table of section 13, above all how the question about places works (design, 6.5). *Wanted before stage 1 is planned.*
-5. What happens to the earlier repository, `MaquisChat/AlexandrineAudioSort`. Nothing uses it. *Any time; it is for the owner to do.*
-6. An outside service, if the owner ever wants one. The design's section 7.8 lists the candidates, safest first. Build nothing for one until the owner names it.
+1. The language of written titles. English is assumed. *Wanted before stage 3.*
+2. Which macOS the Intel Macs run. Transcribing on them needs macOS 13 or later. *Wanted before the Intel check at the end of stage 2.*
+3. The newer proposals in the last table of section 13, above all how the question about places works (design, 6.5). *Wanted before stage 1 is planned.*
+4. What happens to the earlier repository, `MaquisChat/AlexandrineAudioSort`. Nothing uses it. *Any time; it is for the owner to do.*
+5. An outside service, if the owner ever wants one. The design's section 7.8 lists the candidates, safest first. Build nothing for one until the owner names it.
 
 ## What was not checked
 

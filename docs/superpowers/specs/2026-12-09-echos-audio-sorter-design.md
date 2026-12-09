@@ -28,7 +28,7 @@ What the owner asked for, in their words:
 - **(owner)** "i want this to be able to process large amounts of audio and label them and choose which to import to the workbench"
 - **(owner)** The pile is "from phones mostly and there are multiple hours".
 - **(owner)** The label is "[title]-location-date where title would either be produced by a whisper summary of the audio or be user supplied".
-- **(owner)** The languages spoken are "english Kazakh Russian".
+- **(owner)** The languages spoken are "english Kazakh Russian". Asked later whether people switch between Kazakh and Russian inside one recording: "yes".
 - **(owner)** The computers are "intel macs, m3 macbook to start".
 - **(owner)** "whisper locally for now, suggest other apis that could work, prioritizing security."
 - **(owner)** On places in labels: "ask before applying place names and allow for the elimination of place names or else the substitution of code names".
@@ -136,7 +136,7 @@ These make Echos a failure even if everything else works.
 - On unscripted Kazakh (podcasts, talk shows) the largest model gets about two words in three wrong, and the fast "turbo" model writes nonsense.
 - Versions of Whisper tuned on Kazakh speech are published under open licences and do far better: between one word in ten and one in five wrong in an independent test that included podcasts. They run on the computer in the same way.
 - **No published test covers phone recordings, or speech that moves between Kazakh and Russian.** How well any of this does on the owner's pile is known only when the owner tries it (stage 1).
-- Whether speakers in the pile switch between Kazakh and Russian inside one recording is not known (section 14). It is common, so the design allows for it.
+- **Speakers in the pile do switch between Kazakh and Russian inside one recording (owner).** So a mixed recording is an ordinary case here, not an exception (section 7.3).
 - The sources for these figures are listed at the end of this document.
 
 **Whisper does not summarise.** The owner asked for a title "produced by a whisper summary". Whisper only writes down what was said. A title needs a second step that reads the transcript (section 7.4).
@@ -428,7 +428,7 @@ The service is built around four small seams, each with a real part and a stand-
 
 - **The Kazakh model is chosen in stage 1,** from the openly licensed ones, by the language trial (section 10). The two to try first: `abilmansplus/whisper-turbo-ksc2` (MIT licence; the only one with an independent test, which found between 9 and 19 words in a hundred wrong, podcasts included; it writes lower-case text with no punctuation) and `shyngys879/kazakh-whisper-large-v3-turbo` (Apache-2.0; only its maker's own figures). The choice, its exact revision and its hash go into a decision record.
 - **Working out the language.** The owner ticks the languages spoken in the pile (5.2). For each recording Echos listens to several stretches of speech spread through it, and chooses among the ticked languages only. Left to itself, Whisper guesses from the first thirty seconds and from about a hundred languages, and a wrong guess ruins the transcript: in one published test, guessing in place of being told raised the errors on Kazakh by a fifth for the largest model, and more than doubled them for the one before it. The row shows the language and that it was worked out. The owner can set it, on one row or many, and transcribe again.
-- **Mixed recordings.** When the stretches disagree, the recording is treated as mixed, and each stretch of speech between pauses goes to the model for its own language. A Kazakh-tuned model must not be given Russian speech, nor the stock model Kazakh. *No published figures exist for speech that moves between Kazakh and Russian with these models, and the one model tuned for it still gets about three words in ten wrong. The language trial tries this route on public samples before the owner relies on it. If it does not help, mixed recordings are transcribed whole in their main language and the row says so.*
+- **Mixed recordings.** The owner's pile has them **(owner)**. When the stretches disagree, the recording is treated as mixed, and each stretch of speech between pauses goes to the model for its own language. A Kazakh-tuned model must not be given Russian speech, nor the stock model Kazakh. *No published figures exist for speech that moves between Kazakh and Russian with these models, and the one model tuned for it still gets about three words in ten wrong. The language trial tries this route on public samples before the owner relies on it. If it does not help, mixed recordings are transcribed whole in their main language and the row says so.*
 - A model is a download of between about half a gigabyte and three gigabytes, fetched once, on first use, after the owner agrees. It is pinned to an exact revision and checked against a known hash, as the workbench does. After that, transcribing on the computer uses no network.
 - One transcription runs at a time and uses every core.
 - **Speed is measured, not assumed.** Published measurements put the fastest engines for Apple silicon at about three times real time for `large-v3` and seven to ten times for turbo, on an M3 Pro. faster-whisper uses the processor only unless told otherwise, and in one test was about seven times slower than the fastest. For an Intel Mac the one figure found is about real time for turbo, on a 2018 machine with a fast processor for its day. No figure for a plain M3 MacBook was found. So the first look times a short sample on the computer in front of it (5.2), and the stage 1 checklist records how long a real hour took. If that is too slow on the M3, the builder first tries CTranslate2's new and experimental use of the Mac's graphics chip, and then a second engine for Apple silicon behind the same seam (mlx-whisper, which gives out the same three numbers). On an Intel Mac a pile of several hours is an overnight job, or its audio is sent to the M3 to transcribe (stage 4; section 7.8, row 1).
@@ -712,7 +712,7 @@ This report leaves the owner's computer. So it is narrower than the first-look s
 | What it is | A tool to process a large amount of existing audio, label it, and choose what to import to the workbench |
 | Shape | A web app with a small service, run on a computer |
 | Recording | Not part of this; other parts of the stack record |
-| The pile | Mostly from phones; several hours; in Kazakh, Russian and English |
+| The pile | Mostly from phones; several hours; in Kazakh, Russian and English, with Kazakh and Russian mixed inside recordings |
 | Transcription | On the computer, or pushed out to an outside service. On the computer only, for now |
 | Label | `Title-Place-Date`; the title from a summary of the audio, or typed |
 | Places in labels | Asked before use; can be left out, or replaced by code names |
@@ -775,15 +775,15 @@ The first draft asked seven questions. The owner answered them on 2026-12-09.
 | 5. Places in file names | "ask before applying place names and allow for the elimination of place names or else the substitution of code names" | 6.5, and rule 10 in section 2 |
 | 6. Licence | "agpl" | AGPL-3.0-or-later, as the workbench. `LICENSE` is in the repository |
 | 7. Names | "yes use the name alexandrine echos and the github repo of the same name" | The name and the repository are settled |
+| Asked afterwards: do people switch between Kazakh and Russian inside one recording? | "yes" | The mixed route in 7.3 is needed, not optional. The language trial must include mixed speech, or say plainly that no public sample of it could be found |
 
 **Still open.** None of these stops stage 0.
 
-1. **Do people switch between Kazakh and Russian inside one recording?** It decides how much the mixed route in 7.3 matters. Assumed yes. *Wanted before stage 1 is planned.*
-2. **The language of written titles.** English is assumed (6.3). *Wanted before stage 3.*
-3. **The Intel Macs.** Which macOS do they run, and how old are they? Transcribing on them needs macOS 13 or later, and will be slow. *Wanted before the Intel check at the end of stage 2.*
-4. **The proposals marked new in section 13,** above all how the question about places works (6.5). *Wanted before stage 1 is planned.*
-5. **The earlier repository,** `MaquisChat/AlexandrineAudioSort`. Nothing uses it. Deleting or archiving it is for the owner to do.
-6. **An outside service, if ever.** Section 7.8 is the list. Nothing is built for one until the owner names it and their ethics approval allows it.
+1. **The language of written titles.** English is assumed (6.3). *Wanted before stage 3.*
+2. **The Intel Macs.** Which macOS do they run, and how old are they? Transcribing on them needs macOS 13 or later, and will be slow. *Wanted before the Intel check at the end of stage 2.*
+3. **The proposals marked new in section 13,** above all how the question about places works (6.5). *Wanted before stage 1 is planned.*
+4. **The earlier repository,** `MaquisChat/AlexandrineAudioSort`. Nothing uses it. Deleting or archiving it is for the owner to do.
+5. **An outside service, if ever.** Section 7.8 is the list. Nothing is built for one until the owner names it and their ethics approval allows it.
 
 Accepted with the first draft, and repeated here because each one changes what the owner will see:
 
